@@ -1,0 +1,89 @@
+# Environment variables (contains API keys and secrets)
+.env
+.env.local
+.env.production
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# UV package manager
+uv.lock
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Temporary files
+.tmp/
+*.tmp
+*.temp
+temp/
+
+# Logs
+*.log
+logs/
+
+# Audio/Video files (large files, should be stored elsewhere)
+*.mp3
+*.mp4
+*.wav
+*.avi
+*.mov
+*.mkv
+*.flv
+*.wmv
+*.m4a
+*.aac
+*.ogg
+
+# Output files
+*.txt
+*.srt
+*.json
+!README.md
+!requirements.txt
+!pyproject.toml
+
+# Test files
+test_*.py
+*_test.py
+tests/
+
