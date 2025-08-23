@@ -3,8 +3,15 @@ from __future__ import annotations
 import time
 from typing import List
 
-from tencentcloud.asr.v20190614 import asr_client, models  # type: ignore
-from tencentcloud.common import credential  # type: ignore
+try:
+    from tencentcloud.asr.v20190614 import asr_client, models  # type: ignore
+    from tencentcloud.common import credential  # type: ignore
+    TENCENT_AVAILABLE = True
+except ImportError:
+    TENCENT_AVAILABLE = False
+    asr_client = None
+    models = None
+    credential = None
 
 from .base import ASRProvider, Segment, TranscriptionResult
 
@@ -16,6 +23,8 @@ class TencentASR(ASRProvider):
     """
 
     def __init__(self, secret_id: str, secret_key: str, region: str = "ap-guangzhou") -> None:
+        if not TENCENT_AVAILABLE:
+            raise ImportError("tencentcloud-sdk-python is not installed. Please install it to use Tencent ASR.")
         cred = credential.Credential(secret_id, secret_key)
         self._client = asr_client.AsrClient(cred, region)
 

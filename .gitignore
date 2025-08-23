@@ -87,3 +87,7 @@ test_*.py
 *_test.py
 tests/
 
+# build files
+frontend/node_modules
+desktop-app/node_modules
+
